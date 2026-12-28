@@ -25,7 +25,7 @@
   .logo{display:inline-block;background:var(--blue);color:#fff;font-weight:800;
         font-size:26px;letter-spacing:1px;padding:10px 22px;border-radius:12px}
   .year{color:var(--grey);font-size:13px;margin-top:8px;letter-spacing:1px}
-  h1{font-size:19px;margin:14px 0 4px;text-align:center}
+  h1{font-size:19px;margin:14px 0 16px;text-align:center}
   .sub{color:var(--grey);font-size:13.5px;text-align:center;margin:0 0 18px;line-height:1.6}
   .panel{background:#fff;border:1px solid #E2E8F4;border-radius:16px;padding:16px;
          box-shadow:0 2px 10px rgba(16,35,63,.06)}
@@ -125,14 +125,12 @@
     <div class="year" dir="ltr">2026 / 2027</div>
   </div>
 
-  <h1>نتائج الصف الثالث الثانوي</h1>
-  <p class="sub">اكتبي الرقم القومي كامل (١٤ رقم) لعرض النتيجة والشهادة.</p>
+  <h1>G12</h1>
 
   <form class="panel" id="f" autocomplete="off">
-    <label for="nid">الرقم القومي (١٤ رقم)</label>
-    <input id="nid" name="nid" type="text" inputmode="numeric" maxlength="24" placeholder="١٤ رقم" class="ltr" required>
+    <label for="nid">الرقم القومي</label>
+    <input id="nid" name="nid" type="text" inputmode="numeric" maxlength="24" class="ltr" required>
     <button type="submit" id="go">اعرض النتيجة</button>
-    <div class="hint">الرقم القومي اللي في شهادة الميلاد أو البطاقة، ١٤ رقم كامل. المسافات والشرطات مش مشكلة.</div>
   </form>
 
   <div class="msg err" id="msgErr"></div>
@@ -157,9 +155,6 @@
     </div>
   </div>
 
-  <div class="foot">
-    لو ظهرت رسالة إن مفيش نتيجة، اتأكدي إن الرقم القومي ١٤ رقم ومكتوب صح.
-  </div>
 </div>
 
 <script>
@@ -289,15 +284,15 @@
 
     var nid = digits(document.getElementById("nid").value);
     if (nid.length !== 14){
-      show(err, "الرقم القومي ١٤ رقم. اكتبيه كامل من غير مسافات ولا شرطات.");
+      show(err, "لا توجد نتيجة بهذا الرقم القومي.");
       return;
     }
-    if (!DATA){ show(err, "الصفحة لسه بتحمّل البيانات، استني لحظة وجربي تاني."); return; }
+    if (!DATA){ show(err, "جارٍ تحميل البيانات، انتظر لحظة ثم أعد المحاولة."); return; }
 
     var key = lookupKey(nid);
     var rec = DATA.s[key];
     if (!rec){
-      show(err, "مفيش نتيجة بالرقم القومي ده. اتأكدي إن الرقم ١٤ رقم ومكتوب صح، وجربي تاني.");
+      show(err, "لا توجد نتيجة بهذا الرقم القومي.");
       return;
     }
     render(unxor(rec[3], key), rec);
@@ -310,7 +305,7 @@
     .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function(j){ DATA = j; })
     .catch(function(){
-      show(document.getElementById("msgWarn"), "تعذر تحميل بيانات النتائج. جربي تحديث الصفحة.", "warn");
+      show(document.getElementById("msgWarn"), "تعذر تحميل بيانات النتائج. أعد تحميل الصفحة.", "warn");
     });
 })();
 </script>
