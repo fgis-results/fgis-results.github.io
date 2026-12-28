@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1F3B73">
+<title>نتائج الصف الثالث الثانوي - FGIS</title>
+<style>
+  :root{
+    --blue:#1F3B73; --blue2:#2C56A8; --light:#E8EEF9; --ink:#10233F;
+    --green:#1B7A3D; --red:#B01E28; --grey:#55607A; --line:#C9D5EA;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:#F3F5FA; color:var(--ink); min-height:100vh;
+    padding:18px 14px 40px; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:440px;margin:0 auto}
+  .head{text-align:center;margin:6px 0 18px}
+  .logo{display:inline-block;background:var(--blue);color:#fff;font-weight:800;
+        font-size:26px;letter-spacing:1px;padding:10px 22px;border-radius:12px}
+  .year{color:var(--grey);font-size:13px;margin-top:8px;letter-spacing:1px}
+  h1{font-size:19px;margin:14px 0 4px;text-align:center}
+  .sub{color:var(--grey);font-size:13.5px;text-align:center;margin:0 0 18px;line-height:1.6}
+  .panel{background:#fff;border:1px solid #E2E8F4;border-radius:16px;padding:16px;
+         box-shadow:0 2px 10px rgba(16,35,63,.06)}
+  label{display:block;font-size:13.5px;font-weight:700;margin:0 0 6px}
+  input{
+    width:100%;font-size:16px;padding:12px 14px;border:1.5px solid #CFD8E8;border-radius:10px;
+    background:#FBFCFE;color:var(--ink);margin-bottom:14px;font-family:inherit;
+  }
+  input:focus{outline:none;border-color:var(--blue2);background:#fff}
+  input.ltr{direction:ltr;text-align:center;letter-spacing:3px}
+  button{
+    width:100%;font-size:16.5px;font-weight:800;color:#fff;background:var(--blue);
+    border:0;border-radius:10px;padding:14px;font-family:inherit;cursor:pointer;
+  }
+  button:active{background:#16305f}
+  button[disabled]{opacity:.6}
+  .hint{font-size:12.5px;color:var(--grey);margin-top:12px;line-height:1.65}
+  .msg{margin-top:16px;padding:14px;border-radius:12px;font-size:14px;line-height:1.7;display:none}
+  .msg.show{display:block}
+  .msg.err{background:#FDECEC;color:#8A1B22;border:1px solid #EFC3C3}
+  .msg.warn{background:#FFF6E5;color:#7A5200;border:1px solid #EBD3A3}
+  /* result card */
+  #result{margin-top:18px;display:none}
+  #result.show{display:block}
+  .card{
+    width:100%;max-width:340px;margin:0 auto;background:#fff;border:2.4px solid var(--blue);
+    border-radius:6px;overflow:hidden;position:relative;
+  }
+  .card:before{content:"";position:absolute;inset:4px;border:.6px solid var(--blue2);border-radius:3px;pointer-events:none}
+  .card .band{background:var(--blue);color:#fff;text-align:center;padding:16px 10px 14px}
+  .card .band .f{font-size:30px;font-weight:800;letter-spacing:2px;line-height:1}
+  .card .band .y{font-size:12px;color:#CBD8F0;margin-top:6px;letter-spacing:2px}
+  .card .body{padding:16px 14px 18px}
+  .card .grade{text-align:center;font-size:10px;font-weight:800;letter-spacing:4px;color:var(--blue);margin-bottom:8px}
+  .card .name{text-align:center;font-size:17px;font-weight:800;line-height:1.35;color:var(--ink);
+              direction:ltr;word-break:break-word}
+  .card .rule{height:1px;background:#B9C7E2;margin:12px 16px}
+  .card table{width:100%;border-collapse:collapse;font-size:13px}
+  .card th{background:var(--blue);color:#fff;font-size:10.5px;letter-spacing:1px;padding:8px 4px;font-weight:700}
+  .card td{padding:9px 4px;text-align:center;border-bottom:.6px solid var(--line)}
+  .card td.s{text-align:left;font-weight:700;padding-left:10px}
+  .card td.r{font-weight:800;font-size:11.5px}
+  .card tr:nth-child(even) td{background:var(--light)}
+  .card .fail-band{background:#FBECEC;border:1px solid #E0AEAE;border-radius:4px;
+                   margin:12px 2px 0;padding:9px 6px;text-align:center}
+  .card .fail-band .a{color:var(--red);font-weight:800;font-size:11.5px}
+  .card .fail-band .b{color:#7A2A2A;font-size:11px;margin-top:3px}
+  .ok{color:var(--green)} .no{color:var(--red)}
+  .actions{display:flex;gap:10px;margin-top:16px}
+  .actions a{
+    flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:14.5px;
+    padding:13px 8px;border-radius:10px;
+  }
+  .actions button{flex:1;text-align:center;font-weight:800;font-size:14.5px;padding:13px 8px;
+                  border-radius:10px;border:0;cursor:pointer}
+  .btn-main{background:var(--blue);color:#fff}
+  .btn-alt{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+  .foot{text-align:center;color:#8A93A6;font-size:11.5px;margin-top:26px;line-height:1.7}
+
+  /* ---- print: only the card, on a card-sized page ---- */
+  @media print{
+    @page{ size:105mm 148mm; margin:0 }
+    html,body{ margin:0 !important; padding:0 !important; background:#fff !important; min-height:0 !important }
+    body{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    .wrap{ max-width:none; margin:0; padding:0 }
+    .wrap > *:not(#result){ display:none !important }
+    #result{ display:block !important; margin:0 !important; padding:0 !important }
+    #result .actions{ display:none !important }
+    .card{ width:calc(105mm - 10pt); height:calc(148mm - 10pt); max-width:none; margin:5pt;
+           border:2.4pt solid #1F3B73; border-radius:0;
+           display:flex; flex-direction:column }
+    .card .body{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center }
+    .card:before{ inset:4.5pt; border:.6pt solid #2C56A8; border-radius:0 }
+    .card .band{ padding:15pt 6pt 13pt }
+    .card .band .f{ font-size:27pt; letter-spacing:3pt }
+    .card .band .y{ font-size:11pt; margin-top:5pt; letter-spacing:2pt }
+    .card .body{ padding:6pt 14.5pt 0 }
+    .card .grade{ font-size:9pt; letter-spacing:3pt; margin:10pt 0 12pt }
+    .card .name{ font-size:13pt; line-height:1.3 }
+    .card .rule{ margin:11pt 10pt 13pt }
+    .card table{ font-size:10pt; border:.8pt solid #B9C7E2; border-collapse:collapse }
+    .card th{ font-size:8.8pt; padding:6.5pt 4pt; border-right:.5pt solid #9FB1D4 }
+    .card th:last-child{ border-right:0 }
+    .card td{ padding:6.5pt 4pt; font-size:10.5pt; border-right:.5pt solid #C9D5EA }
+    .card td:last-child{ border-right:0 }
+    .card td.r{ font-size:9.4pt }
+    .card .fail-band{ margin-top:13pt; padding:7pt 4pt }
+    .card .fail-band .a{ font-size:8.2pt }
+    .card .fail-band .b{ font-size:8pt }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo">FGIS</div>
+    <div class="year" dir="ltr">2026 / 2027</div>
+  </div>
+
+  <h1>نتائج الصف الثالث الثانوي</h1>
+  <p class="sub">اكتبي الرقم القومي كامل (١٤ رقم) لعرض النتيجة والشهادة.</p>
+
+  <form class="panel" id="f" autocomplete="off">
+    <label for="nid">الرقم القومي (١٤ رقم)</label>
+    <input id="nid" name="nid" type="text" inputmode="numeric" maxlength="24" placeholder="١٤ رقم" class="ltr" required>
+    <button type="submit" id="go">اعرض النتيجة</button>
+    <div class="hint">الرقم القومي اللي في شهادة الميلاد أو البطاقة، ١٤ رقم كامل. المسافات والشرطات مش مشكلة.</div>
+  </form>
+
+  <div class="msg err" id="msgErr"></div>
+  <div class="msg warn" id="msgWarn"></div>
+
+  <div id="result">
+    <div class="card" id="card">
+      <div class="band" dir="ltr"><div class="f">FGIS</div><div class="y">2026 / 2027</div></div>
+      <div class="body">
+        <div class="grade">G R A D E &nbsp; 1 2</div>
+        <div class="name" id="cName"></div>
+        <div class="rule"></div>
+        <table dir="ltr">
+          <thead><tr><th style="text-align:left;padding-left:10px">SUBJECT</th><th>MARK</th><th>RESULT</th></tr></thead>
+          <tbody id="cRows"></tbody>
+        </table>
+        <div id="cFail"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-main" id="print" type="button">احفظها PDF</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    لو ظهرت رسالة إن مفيش نتيجة، اتأكدي إن الرقم القومي ١٤ رقم ومكتوب صح.
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = null;
+
+  function lookupKey(nid){
+    var h = sha256hex(DATA.k + ":" + nid);
+    for (var i = 1; i < DATA.it; i++) h = sha256hex(h);
+    return h;
+  }
+
+  function unxor(b64, key){
+    var raw = atob(b64), out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i) ^ key.charCodeAt(i % 32);
+    return new TextDecoder("utf-8").decode(out);
+  }
+
+  var K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+
+  function utf8(str){
+    var out = [], i, c;
+    for (i = 0; i < str.length; i++){
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800){ out.push(0xc0|(c>>6), 0x80|(c&63)); }
+      else if (c >= 0xd800 && c <= 0xdbff && i+1 < str.length){
+        var c2 = str.charCodeAt(i+1);
+        var cp = 0x10000 + ((c-0xd800)<<10) + (c2-0xdc00);
+        out.push(0xf0|(cp>>18), 0x80|((cp>>12)&63), 0x80|((cp>>6)&63), 0x80|(cp&63));
+        i++;
+      } else { out.push(0xe0|(c>>12), 0x80|((c>>6)&63), 0x80|(c&63)); }
+    }
+    return out;
+  }
+
+  function sha256hex(str){
+    var msg = utf8(str), len = msg.length, words = [], i, j;
+    var bitLen = len * 8;
+    msg.push(0x80);
+    while (msg.length % 64 !== 56) msg.push(0);
+    var hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;
+    msg.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255);
+    msg.push((lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+    for (i = 0; i < msg.length; i += 4)
+      words.push((msg[i]<<24)|(msg[i+1]<<16)|(msg[i+2]<<8)|msg[i+3]);
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var w = new Array(64);
+    function rr(x,n){ return (x>>>n)|(x<<(32-n)); }
+    for (i = 0; i < words.length; i += 16){
+      for (j = 0; j < 16; j++) w[j] = words[i+j]|0;
+      for (j = 16; j < 64; j++){
+        var s0 = rr(w[j-15],7)^rr(w[j-15],18)^(w[j-15]>>>3);
+        var s1 = rr(w[j-2],17)^rr(w[j-2],19)^(w[j-2]>>>10);
+        w[j] = (w[j-16] + s0 + w[j-7] + s1)|0;
+      }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for (j = 0; j < 64; j++){
+        var S1 = rr(e,6)^rr(e,11)^rr(e,25);
+        var ch = (e&f)^((~e)&g);
+        var t1 = (h + S1 + ch + K[j] + w[j])|0;
+        var S0 = rr(a,2)^rr(a,13)^rr(a,22);
+        var mj = (a&b)^(a&c)^(b&c);
+        var t2 = (S0 + mj)|0;
+        h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+      }
+      H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
+      H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+    }
+    var hex = "";
+    for (i = 0; i < 8; i++) hex += ("00000000" + (H[i]>>>0).toString(16)).slice(-8);
+    return hex;
+  }
+
+  var SUBJ = [["E","English",20],["B","Biology",15],["M","Math",20]];
+
+  function show(el, txt, kind){
+    el.className = "msg " + (kind || "err") + " show";
+    el.textContent = txt;
+  }
+  function hide(el){ el.className = "msg " + (el.id === "msgWarn" ? "warn" : "err"); }
+
+  function digits(s){
+    s = String(s == null ? "" : s);
+    s = s.replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+         .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); });
+    return s.replace(/\D/g, "");
+  }
+
+  function render(name, marks){
+    document.getElementById("cName").textContent = name;
+    var rows = document.getElementById("cRows");
+    rows.innerHTML = "";
+    var failed = [];
+    SUBJ.forEach(function(s, i){
+      var v = marks[i], ok = v >= s[2];
+      if (!ok) failed.push(s[1]);
+      var tr = document.createElement("tr");
+      tr.innerHTML = '<td class="s">' + s[1] + '</td>' +
+                     '<td>' + v + '</td>' +
+                     '<td class="r ' + (ok ? "ok" : "no") + '">' + (ok ? "PASS" : "FAIL") + '</td>';
+      rows.appendChild(tr);
+    });
+    var fb = document.getElementById("cFail");
+    fb.innerHTML = failed.length
+      ? '<div class="fail-band"><div class="a" dir="ltr">In case of failing Quarter 2,</div>' +
+        '<div class="b" dir="ltr">the test will be retaken at school.</div></div>'
+      : "";
+    document.getElementById("result").className = "show";
+  }
+
+  var form = document.getElementById("f");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = document.getElementById("msgErr"), warn = document.getElementById("msgWarn");
+    hide(err); hide(warn);
+    document.getElementById("result").className = "";
+
+    var nid = digits(document.getElementById("nid").value);
+    if (nid.length !== 14){
+      show(err, "الرقم القومي ١٤ رقم. اكتبيه كامل من غير مسافات ولا شرطات.");
+      return;
+    }
+    if (!DATA){ show(err, "الصفحة لسه بتحمّل البيانات، استني لحظة وجربي تاني."); return; }
+
+    var key = lookupKey(nid);
+    var rec = DATA.s[key];
+    if (!rec){
+      show(err, "مفيش نتيجة بالرقم القومي ده. اتأكدي إن الرقم ١٤ رقم ومكتوب صح، وجربي تاني.");
+      return;
+    }
+    render(unxor(rec[3], key), rec);
+    document.getElementById("result").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+
+  document.getElementById("print").addEventListener("click", function(){ window.print(); });
+
+  fetch("data.json", {cache: "no-cache"})
+    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(j){ DATA = j; })
+    .catch(function(){
+      show(document.getElementById("msgWarn"), "تعذر تحميل بيانات النتائج. جربي تحديث الصفحة.", "warn");
+    });
+})();
+</script>
+</body>
+</html>
